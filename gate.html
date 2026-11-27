@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#EAF5FF">
+  <title>A Birthday Surprise for Indhu</title>
+  <meta name="description" content="A little birthday surprise, made just for Indhu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; font-family: 'Plus Jakarta Sans',system-ui,sans-serif; color:#1B3A5C; background:#EAF5FF; }
+    * { box-sizing:border-box; }
+    body { min-height:100vh; margin:0; display:grid; place-items:center; overflow:hidden; padding:24px; background:radial-gradient(ellipse at 15% 18%,rgba(165,208,255,.72),transparent 34%),radial-gradient(ellipse at 85% 82%,rgba(180,198,250,.64),transparent 36%),linear-gradient(145deg,#EAF5FF,#F4F6FF 58%,#EFFBFD); }
+    body::before,body::after { content:''; position:fixed; width:210px; height:210px; border-radius:50%; filter:blur(42px); opacity:.5; pointer-events:none; }
+    body::before { top:-90px; right:13%; background:#B9DFFB; }
+    body::after { bottom:-110px; left:12%; background:#C9D8FB; }
+    .card { position:relative; z-index:1; width:min(100%,470px); min-height:460px; padding:clamp(28px,6vw,48px); display:grid; align-items:center; border:1px solid rgba(255,255,255,.92); border-radius:30px; background:linear-gradient(160deg,rgba(255,255,255,.83),rgba(255,255,255,.63)); box-shadow:0 26px 70px -28px rgba(37,99,235,.34),inset 0 1px 0 rgba(255,255,255,.94); backdrop-filter:blur(18px); text-align:center; }
+    .step[hidden] { display:none; }
+    .panda-character { display:block; width:156px; height:auto; margin:0 auto 14px; overflow:visible; transform-origin:center bottom; filter:drop-shadow(0 13px 15px rgba(47,105,174,.17)); animation:panda-idle 3.5s ease-in-out infinite; }
+    .panda-body,.panda-head { transform-box:fill-box; transform-origin:center; }
+    .panda-tear,.panda-brow-sad,.panda-mouth-sad,.panda-mouth-happy,.panda-tongue { display:none; }
+    .panda-character.mood-sad .panda-body,.panda-character.mood-cry .panda-body { transform:translateY(4px); }
+    .panda-character.mood-sad .panda-head { transform:translateY(5px) rotate(-2deg); }
+    .panda-character.mood-cry .panda-body { animation:panda-shiver .16s ease-in-out infinite alternate; }
+    .panda-character.mood-sad .panda-brow-normal,.panda-character.mood-cry .panda-brow-normal { display:none; }
+    .panda-character.mood-sad .panda-brow-sad,.panda-character.mood-cry .panda-brow-sad { display:block; }
+    .panda-character.mood-sad .panda-mouth-smile,.panda-character.mood-cry .panda-mouth-smile,.panda-character.mood-happy .panda-mouth-smile { display:none; }
+    .panda-character.mood-sad .panda-mouth-sad,.panda-character.mood-cry .panda-mouth-sad { display:block; }
+    .panda-character.mood-happy .panda-mouth-happy,.panda-character.mood-happy .panda-tongue { display:block; }
+    .panda-character.mood-sad .panda-pupil,.panda-character.mood-cry .panda-pupil { transform:translateY(3px); }
+    .panda-pupil { transform-box:fill-box; transform-origin:center; transition:transform .22s ease; }
+    .panda-character.mood-happy .panda-glint { opacity:1; }
+    .panda-character.mood-cry .panda-tear { display:block; animation:panda-tear-run 1.1s ease-in infinite; }
+    .panda-character.mood-cry .panda-tear-right { animation-delay:.42s; }
+    .panda-character.revealed { animation:panda-reveal .78s cubic-bezier(.22,1.45,.45,1) both; }
+    .panda-character.panda-celebrating { animation:panda-celebrate 1.35s ease-in-out infinite; }
+    .party-hat { transform-box:fill-box; transform-origin:50% 100%; animation:party-hat-wiggle 2.8s ease-in-out infinite; }
+    .panda-party-sparkles { animation:party-sparkle 1.7s ease-in-out infinite alternate; }
+    @keyframes panda-idle { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-4px); } }
+    @keyframes panda-shiver { from { transform:translateX(-1.6px) rotate(-1.2deg); } to { transform:translateX(1.6px) rotate(1.2deg); } }
+    @keyframes panda-tear-run { 0% { transform:translateY(-3px); opacity:0; } 18% { opacity:1; } 78% { opacity:.92; } 100% { transform:translateY(15px); opacity:.16; } }
+    @keyframes panda-reveal { 0% { transform:scale(.88) rotate(-3deg); } 42% { transform:scale(1.09) rotate(2deg); } 68% { transform:scale(.98) rotate(-1deg); } 100% { transform:scale(1) rotate(0); } }
+    @keyframes panda-celebrate { 0%,100% { transform:translateY(0) rotate(-2deg) scale(1); } 50% { transform:translateY(-8px) rotate(2deg) scale(1.045); } }
+    @keyframes party-hat-wiggle { 0%,100% { transform:rotate(-3deg); } 50% { transform:rotate(5deg); } }
+    @keyframes party-sparkle { from { opacity:.48; transform:scale(.9); } to { opacity:1; transform:scale(1.08); } }
+    .ready-panda { width:170px; min-height:178px; margin:10px auto 16px; display:grid; place-items:center; }
+    .ready-panda .panda-character { width:156px; margin:0; }
+    .ready-panda.revealed { animation:panda-reveal .78s cubic-bezier(.22,1.45,.45,1) both; }
+    .eyebrow { margin:0 0 10px; color:#4A8CC7; font-size:11px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; }
+    h1,h2 { margin:0; color:#1B3A5C; font-family:'Playfair Display',Georgia,serif; font-size:clamp(29px,7vw,39px); font-weight:600; line-height:1.18; }
+    .copy { max-width:340px; margin:14px auto 0; color:#506B85; font-size:14px; line-height:1.7; }
+    .message { min-height:34px; margin:11px 0 0; color:#2F69AE; font-family:Caveat,cursive; font-size:23px; line-height:1.2; }
+    .actions { display:flex; justify-content:center; gap:12px; margin-top:18px; }
+    button { min-height:48px; padding:12px 23px; border:1px solid rgba(255,255,255,.9); border-radius:999px; color:#1B3A5C; background:rgba(255,255,255,.72); box-shadow:0 8px 22px rgba(37,99,235,.12); font:600 14px 'Plus Jakarta Sans',system-ui,sans-serif; cursor:pointer; transition:transform .18s ease,box-shadow .18s ease,background .18s ease; }
+    button:hover { transform:translateY(-2px); box-shadow:0 12px 26px rgba(37,99,235,.18); }
+    button.primary { border:0; color:#fff; background:linear-gradient(135deg,#7BB8FB,#4A8CC7); box-shadow:0 10px 24px rgba(59,130,214,.28); }
+    button:disabled { cursor:wait; opacity:.75; transform:none; }
+    form { margin-top:20px; }
+    input { width:100%; min-height:50px; padding:12px 16px; border:1px solid rgba(82,157,240,.28); border-radius:14px; outline:none; color:#1B3A5C; background:rgba(255,255,255,.82); font:500 15px 'Plus Jakarta Sans',system-ui,sans-serif; text-align:center; letter-spacing:.14em; }
+    input:focus { border-color:#529DF0; box-shadow:0 0 0 4px rgba(82,157,240,.13); }
+    form button { width:100%; margin-top:12px; }
+    .status { min-height:22px; margin:12px 0 0; color:#2F69AE; font-size:12px; }
+    .shake { animation:shake .42s ease both; }
+    @keyframes shake { 20%,60% { transform:translateX(-7px); } 40%,80% { transform:translateX(7px); } }
+    button:focus-visible { outline:3px solid #529DF0; outline-offset:3px; }
+    @media(max-width:420px) { .card { min-height:420px; } .actions { gap:8px; } button { padding-inline:19px; } .panda-character { width:142px; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; } }
+  </style>
+</head>
+<body>
+  <main id="gateCard" class="card" aria-live="polite">
+    <section id="welcomeStep" class="step" aria-labelledby="welcomeTitle">
+      <svg id="pandaFace" class="panda-character mood-normal" viewBox="0 0 240 250" role="img" aria-label="Happy panda">
+        <ellipse cx="120" cy="229" rx="57" ry="10" fill="#5B80A4" opacity=".16"/>
+        <g class="panda-body">
+          <ellipse cx="120" cy="184" rx="58" ry="50" fill="#26374B"/>
+          <ellipse cx="120" cy="189" rx="31" ry="28" fill="#FFFDF9"/>
+          <ellipse cx="72" cy="172" rx="19" ry="31" fill="#26374B" transform="rotate(26 72 172)"/>
+          <ellipse cx="168" cy="172" rx="19" ry="31" fill="#26374B" transform="rotate(-26 168 172)"/>
+          <ellipse cx="89" cy="222" rx="25" ry="12" fill="#26374B"/>
+          <ellipse cx="151" cy="222" rx="25" ry="12" fill="#26374B"/>
+          <g class="panda-head">
+            <circle cx="67" cy="55" r="31" fill="#26374B"/><circle cx="173" cy="55" r="31" fill="#26374B"/>
+            <ellipse cx="120" cy="101" rx="78" ry="75" fill="#FFFDF9" stroke="#E1EDF7" stroke-width="3"/>
+            <ellipse cx="88" cy="94" rx="24" ry="34" fill="#26374B" transform="rotate(17 88 94)"/>
+            <ellipse cx="152" cy="94" rx="24" ry="34" fill="#26374B" transform="rotate(-17 152 94)"/>
+            <ellipse cx="90" cy="97" rx="9" ry="11" fill="#FFF"/><ellipse cx="150" cy="97" rx="9" ry="11" fill="#FFF"/>
+            <circle class="panda-pupil" cx="92" cy="98" r="5.5" fill="#17283C"/><circle class="panda-pupil" cx="148" cy="98" r="5.5" fill="#17283C"/>
+            <circle class="panda-glint" cx="94" cy="96" r="1.8" fill="#FFF" opacity=".72"/><circle class="panda-glint" cx="150" cy="96" r="1.8" fill="#FFF" opacity=".72"/>
+            <path class="panda-brow-normal" d="M70 59 Q82 53 95 60 M145 60 Q158 53 170 59" fill="none" stroke="#26374B" stroke-width="4" stroke-linecap="round"/>
+            <path class="panda-brow-sad" d="M70 58 Q83 59 96 68 M144 68 Q157 59 170 58" fill="none" stroke="#26374B" stroke-width="4.5" stroke-linecap="round"/>
+            <ellipse cx="120" cy="119" rx="10" ry="7.5" fill="#17283C"/>
+            <circle cx="72" cy="121" r="8" fill="#F3A8B5" opacity=".46"/><circle cx="168" cy="121" r="8" fill="#F3A8B5" opacity=".46"/>
+            <path class="panda-mouth-smile" d="M108 132 Q120 144 132 132" fill="none" stroke="#26374B" stroke-width="4" stroke-linecap="round"/>
+            <path class="panda-mouth-sad" d="M108 139 Q120 125 132 139" fill="none" stroke="#26374B" stroke-width="4" stroke-linecap="round"/>
+            <path class="panda-mouth-happy" d="M107 132 Q120 155 133 132 Q131 151 120 151 Q109 151 107 132Z" fill="#26374B"/>
+            <path class="panda-tongue" d="M113 143 Q120 139 127 143 Q126 151 120 151 Q114 151 113 143Z" fill="#EE8E9D"/>
+            <path class="panda-tear panda-tear-left" d="M75 111 C68 122 69 128 76 131 C84 127 82 121 75 111Z" fill="#62B6ED"/>
+            <path class="panda-tear panda-tear-right" d="M165 111 C158 122 159 128 166 131 C174 127 172 121 165 111Z" fill="#62B6ED"/>
+          </g>
+        </g>
+      </svg>
+      <p class="eyebrow">a little surprise, just for you</p>
+      <h1 id="welcomeTitle">I Have a Surprise for You</h1>
+      <p class="copy">A tiny panda has been keeping something special safe.</p>
+      <p id="noMessage" class="message" aria-live="polite"></p>
+      <div class="actions">
+        <button id="welcomeYes" class="primary" type="button">YES, show me ✨</button>
+        <button id="welcomeNo" type="button">NO</button>
+      </div>
+    </section>
+
+    <section id="passwordStep" class="step" aria-labelledby="passwordTitle" hidden>
+      <p class="eyebrow">screen 02 · password</p>
+      <h2 id="passwordTitle">A Secret Corner</h2>
+      <p class="copy">This little world was made for one person only.<br>Enter the secret to come in.</p>
+      <form id="unlockForm" novalidate>
+        <label for="gateInput" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Birthday password</label>
+        <input id="gateInput" type="password" inputmode="numeric" maxlength="128" autocomplete="current-password" placeholder="✦ ✦ ✦ ✦" aria-describedby="gateMsg">
+        <button id="gateBtn" class="primary" type="submit">Unlock the Magic ✨</button>
+      </form>
+      <p id="gateMsg" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="readyStep" class="step" aria-labelledby="readyTitle" hidden>
+      <p class="eyebrow">screen 03 · the celebration</p>
+      <h2 id="readyTitle">Are You Ready to See What’s Coming Up?</h2>
+      <div id="readyPanda" class="ready-panda"></div>
+      <button id="revealButton" class="primary" type="button">YES, let’s celebrate ✨</button>
+      <p id="readyStatus" class="status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script>
+    const card = document.querySelector('#gateCard');
+    const panda = document.querySelector('#pandaFace');
+    const welcomeStep = document.querySelector('#welcomeStep');
+    const passwordStep = document.querySelector('#passwordStep');
+    const readyStep = document.querySelector('#readyStep');
+    const gateMessage = document.querySelector('#gateMsg');
+    const readyStatus = document.querySelector('#readyStatus');
+    const input = document.querySelector('#gateInput');
+    const submit = document.querySelector('#gateBtn');
+    let crying = false;
+
+    try { sessionStorage.removeItem('indhuBirthdayIntroPlayed'); } catch {}
+    const readyPandaSlot = document.querySelector('#readyPanda');
+    const celebrationPanda = panda.cloneNode(true);
+    celebrationPanda.id = 'readyPandaArt';
+    celebrationPanda.classList.remove('mood-normal', 'mood-sad', 'mood-cry');
+    celebrationPanda.classList.add('mood-happy', 'panda-celebrating');
+    celebrationPanda.setAttribute('aria-label', 'Happy panda celebrating with a birthday hat');
+    celebrationPanda.querySelector('.panda-head').insertAdjacentHTML('beforeend', '<g class="party-hat"><path d="M91 46 L120 13 L149 46 Q120 39 91 46Z" fill="#93AAEE" stroke="#4A8CC7" stroke-width="3" stroke-linejoin="round"/><path d="M103 42 L120 15 L137 42" fill="none" stroke="#FFF5CE" stroke-width="5" stroke-linecap="round"/><circle cx="120" cy="11" r="7" fill="#FFF4CF" stroke="#E6C778" stroke-width="2"/><circle cx="120" cy="44" r="3.5" fill="#FFE29A"/></g>');
+    celebrationPanda.insertAdjacentHTML('beforeend', '<g class="panda-party-sparkles" aria-hidden="true"><path d="M36 99l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#F7C86C"/><circle cx="199" cy="101" r="5" fill="#63CBE3"/><path d="M202 150l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#F3A8B5"/><circle cx="40" cy="151" r="4" fill="#93AAEE"/></g>');
+    readyPandaSlot.appendChild(celebrationPanda);
+
+    function showStep(step) {
+      [welcomeStep, passwordStep, readyStep].forEach((item) => { item.hidden = item !== step; });
+    }
+    function setMood(mood) {
+      ['normal','sad','cry','happy'].forEach((item) => panda.classList.toggle('mood-' + item, item === mood));
+      panda.setAttribute('aria-label', mood === 'cry' ? 'Crying panda' : mood === 'sad' ? 'Sad panda' : mood === 'happy' ? 'Happy panda' : 'Friendly panda');
+    }
+    document.querySelector('#welcomeNo').addEventListener('pointerenter', () => { if (!crying) setMood('sad'); });
+    document.querySelector('#welcomeNo').addEventListener('pointerleave', () => { if (!crying) setMood('normal'); });
+    document.querySelector('#welcomeNo').addEventListener('focus', () => { if (!crying) setMood('sad'); });
+    document.querySelector('#welcomeNo').addEventListener('blur', () => { if (!crying) setMood('normal'); });
+    document.querySelector('#welcomeNo').addEventListener('click', () => {
+      crying = true;
+      setMood('cry');
+      document.querySelector('#noMessage').textContent = 'Aww, the panda is crying! It saved something lovely just for you — give YES one try?';
+    });
+    document.querySelector('#welcomeYes').addEventListener('click', () => {
+      crying = false;
+      setMood('happy');
+      showStep(passwordStep);
+      gateMessage.textContent = '';
+      setTimeout(() => input.focus(), 40);
+    });
+
+    document.querySelector('#unlockForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      submit.disabled = true;
+      submit.textContent = 'Checking…';
+      gateMessage.textContent = '';
+      try {
+        const response = await fetch('/api/unlock', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: input.value })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || 'That is not the right password. Try again.');
+        showStep(readyStep);
+        document.querySelector('#readyPanda').classList.remove('revealed');
+      } catch (error) {
+        gateMessage.textContent = error.message === 'Failed to fetch'
+          ? 'The birthday lock could not be reached. Please try again.'
+          : error.message;
+        card.classList.remove('shake');
+        void card.offsetWidth;
+        card.classList.add('shake');
+        input.select();
+      } finally {
+        submit.disabled = false;
+        submit.textContent = 'Unlock the Magic ✨';
+      }
+    });
+
+    document.querySelector('#revealButton').addEventListener('click', async () => {
+      const button = document.querySelector('#revealButton');
+      const revealPanda = document.querySelector('#readyPanda');
+      revealPanda.classList.add('revealed');
+      button.disabled = true;
+      button.textContent = 'Opening your birthday universe…';
+      readyStatus.textContent = '';
+      try {
+        const response = await fetch('/api/complete', { method:'POST', credentials:'same-origin' });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || 'The birthday reveal could not be completed. Please try again.');
+        setTimeout(() => window.location.replace('/'), 700);
+      } catch (error) {
+        readyStatus.textContent = error.message;
+        button.disabled = false;
+        button.textContent = 'YES, reveal the panda ✨';
+      }
+    });
+  </script>
+</body>
+</html>
